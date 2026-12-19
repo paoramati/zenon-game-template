@@ -25,13 +25,7 @@ async function open(t) {
   t.after(() => page.close());
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on(
-    "console",
-    (m) =>
-      m.type() === "error" &&
-      !m.text().includes("favicon") &&
-      errors.push(m.text()),
-  );
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(url);
   return { page, errors };
 }
